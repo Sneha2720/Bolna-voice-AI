@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "bolna": {
+      "type": "http",
+      "url": "https://mcp.bolna.ai/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${BOLNA_API_KEY}"
+      }
+    },
+    "swiggy-food": {
+      "type": "http",
+      "url": "https://mcp.swiggy.com/food"
+    },
+    "swiggy-instamart": {
+      "type": "http",
+      "url": "https://mcp.swiggy.com/im"
+    },
+    "swiggy-dineout": {
+      "type": "http",
+      "url": "https://mcp.swiggy.com/dineout"
+    },
+    "swiggy-scenes": {
+      "type": "http",
+      "url": "https://mcp.swiggy.com/scenes"
+    }
+  }
+}

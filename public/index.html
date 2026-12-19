@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kavya · Voice shopping on Instamart</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">K</div>
+      <div>
+        <h1>Kavya</h1>
+        <p class="sub">Voice shopping assistant for Instamart · Bolna × Swiggy MCP prototype</p>
+      </div>
+    </div>
+    <div class="pills">
+      <span id="pill-swiggy" class="pill">Swiggy …</span>
+      <span id="pill-agent" class="pill">Bolna agent …</span>
+      <span id="pill-mode" class="pill">Orders …</span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card" id="start-card">
+      <h2>Start a call</h2>
+      <div id="connect-box" class="notice hidden">
+        <p><strong>Connect your Swiggy account first.</strong> You'll sign in on Swiggy's own page with your phone number and the one-time code.</p>
+        <a class="btn" href="/auth/swiggy/start">Connect Swiggy</a>
+      </div>
+      <form id="call-form">
+        <label>Your name <span class="muted">(Kavya greets you with it)</span>
+          <input id="name" name="name" autocomplete="given-name" placeholder="e.g. Tarun" />
+        </label>
+        <label>Phone number to call
+          <input id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="+91 98xxxxxx10" required />
+        </label>
+        <button class="btn primary" id="call-btn" type="submit">📞 Call me</button>
+        <p id="call-msg" class="msg" role="status"></p>
+      </form>
+      <ul class="fine">
+        <li>Starting a call empties your Instamart cart, so the order only contains what you agree to on the call.</li>
+        <li>Bolna trial accounts can only call numbers verified in the Bolna dashboard.</li>
+        <li id="mode-note"></li>
+      </ul>
+      <div class="swiggy-tools">
+        <button class="btn ghost small" id="check-btn" type="button">Check Swiggy connection</button>
+        <button class="btn ghost small" id="disconnect-btn" type="button">Disconnect Swiggy</button>
+        <pre id="check-out" class="hidden"></pre>
+      </div>
+    </section>
+
+    <section class="card" id="live-card">
+      <div class="live-head">
+        <h2>Live order</h2>
+        <span id="call-status" class="status idle">No call yet</span>
+      </div>
+      <div id="order-banner" class="banner hidden"></div>
+      <div class="facts">
+        <div><span class="k">Customer</span><span id="f-customer" class="v">—</span></div>
+        <div><span class="k">Verified</span><span id="f-verified" class="v">—</span></div>
+        <div><span class="k">Deliver to</span><span id="f-address" class="v">—</span></div>
+        <div><span class="k">Payment</span><span id="f-payment" class="v">—</span></div>
+      </div>
+      <h3>Cart</h3>
+      <table class="cart">
+        <thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Amount</th></tr></thead>
+        <tbody id="cart-body"><tr><td colspan="3" class="muted">Empty</td></tr></tbody>
+      </table>
+      <div id="bill" class="bill"></div>
+      <div id="warnings" class="warnings"></div>
+    </section>
+
+    <section class="card" id="activity-card">
+      <h2>What Kavya is doing</h2>
+      <ol id="timeline" class="timeline"><li class="muted">Tool calls appear here live during the call.</li></ol>
+      <details id="transcript-box" class="hidden">
+        <summary>Call transcript</summary>
+        <pre id="transcript"></pre>
+      </details>
+    </section>
+  </main>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
